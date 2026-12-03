@@ -3,16 +3,14 @@
 Layer 4: Exploratory Floating-Point Diagnostics & Figure Data Generator for Cycle #21.
 STRICTLY SEPARATED FROM LAYER 2 (zero-float SymPy verifier). Never cited as proof.
 
-Reproduces all numerical tables and plotted curves in Figures 1-2:
+Reproduces all numerical tables and plotted data in Figure 1(a)-(b):
   - Figure 1(a): Macroscopic linear-in-d Non-Abelian Clifford Half-Flux (2 - d) vs
                  Abelian U(1) Half-Flux Tournaments (exact cyclic, transitive, and
                  provable universal abelian floor (5 - 3d)/4) across d = 3..20.
-  - Figure 1(b): Random Haar U(r) Monte Carlo verification of the universal floor 2 - d
+  - Monte Carlo check: Random Haar U(r) verification of the universal floor 2 - d
                  on Q_3 (r=1,2,3) and Q_4 (r=1,2), showing zero violations.
-  - Figure 2(a): Non-Abelian Yang-Mills SU(2) isotropic infinitesimal field F=(sx, sy, sz)
-                 on Q_3 showing exact linear negative commutator slope -eps + O(eps^3).
-  - Figure 2(b): Exact curvature spectrum across all 8 vertices of the global all-half-flux
-                 SU(2) cube on Q_3 vs best abelian U(1) half-flux cube (1 - sqrt(3)).
+  - Figure 1(b): Non-Abelian Yang-Mills SU(2) isotropic field (e^{i eps sx}, e^{i eps sy}, e^{i eps sz})
+                 on Q_3 confirming exact kappa = -sin(eps) and linear slope -eps.
 """
 
 import numpy as np

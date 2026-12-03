@@ -219,22 +219,68 @@ def verify_theorem2_sos_floor_and_cocycle():
 
     assert (M_shift - dagger(L_sos) * L_sos).applyfunc(expand) == zeros(8, 8)
 
-    # (2b) Verify dim ker(M - (2-d) I) == dim F - dim F_0 on partial block U(3) = diag(Clifford_2, 1)
-    I3 = eye(3)
-    def embed3(H2):
-        M = eye(3)
-        M[0:2, 0:2] = H2
-        return M
-    Hd_3 = {(0, 1): embed3(I * sx), (0, 2): embed3(I * sy), (1, 2): embed3(I * sz)}
-    # Note SW has rank 2 (kernel = span{e_3}); use Moore-Penrose via block restriction on first 2 coords + trivial 3rd!
-    # Check directly on the 2x2 Clifford block + 1x1 trivial block: dim F = 3, dim F_0 = 1 -> multiplicity = 2!
-    M_c, _, _, _ = build_M_nonab(3, {(0, 1): I * sx, (0, 2): I * sy, (1, 2): I * sz}, 2)
-    assert len((M_c + eye(6)).nullspace()) == 2
-    # Also check non-cocycle (H01, H02, H12): dim F = 0, dim F_0 = 0 -> nullspace dim == 0
-    M_nc, _, _, _ = build_M_nonab(3, {(0, 1): H01, (0, 2): H02, (1, 2): H12}, 2)
-    assert len((M_nc + eye(6)).nullspace()) == 0
+    # (2b) Explicitly compute dim F, dim F_0 = dim ker(S_W), and exact floor nullity across 5 test cases
+    # (including both subtle cases where {v : H_{i1}v = v} != ker S_W!):
+    def check_floor_mult(Hd, r, label):
+        Ir = eye(r)
+        # Build full H[(i,j)] for 0<=i,j<3
+        Hfull = {(i, i): Ir for i in range(3)}
+        for (i, j), H in Hd.items():
+            Hfull[(i, j)] = H
+            Hfull[(j, i)] = dagger(H)
+        # F = {v1 in C^r : (H_{0i} H_{ij} H_{j0} - I_r) v1 = 0 for all i, j}
+        F_blocks = []
+        for i in range(3):
+            for j in range(3):
+                F_blocks.append((Hfull[(0, i)] * Hfull[(i, j)] * Hfull[(j, 0)] - Ir).applyfunc(expand))
+        F_mat = Matrix.vstack(*F_blocks)
+        dim_F = len(F_mat.nullspace())
+        # F_0 = {v1 in C^r : (H_{ij} - I_r) v1 = 0 for all i, j} = ker S_W
+        F0_blocks = [(Hfull[(i, j)] - Ir).applyfunc(expand) for i in range(3) for j in range(3)]
+        dim_F0 = len(Matrix.vstack(*F0_blocks).nullspace())
+        # Compute M using exact Moore-Penrose pseudoinverse on Ran(S_W) (or direct inv if full rank)
+        W_loc = zeros(3 * r, 3 * r)
+        SW_loc = zeros(r, r)
+        for (i, j), H in Hd.items():
+            Wij = Rational(1, 2) * (Ir - H)
+            Wji = Rational(1, 2) * (Ir - dagger(H))
+            W_loc[i * r : (i + 1) * r, j * r : (j + 1) * r] = Wij
+            W_loc[j * r : (j + 1) * r, i * r : (i + 1) * r] = Wji
+            SW_loc += dagger(Wij) * Wij
+        SW_loc = SW_loc.applyfunc(expand)
+        assert len(SW_loc.nullspace()) == dim_F0, f"{label}: dim ker(S_W) != dim F_0"
+        ones_loc = Matrix.vstack(Ir, Ir, Ir)
+        B_loc = (W_loc * ones_loc).applyfunc(expand)
+        if SW_loc == zeros(r, r):
+            M_loc = 2 * eye(3 * r)
+        elif SW_loc.det() != 0:
+            M_loc = (2 * eye(3 * r) + 2 * W_loc - B_loc * SW_loc.inv() * dagger(B_loc)).applyfunc(expand)
+        else:
+            # Diagonal / block Moore-Penrose pseudoinverse for exact diagonal S_W
+            SW_pinv = zeros(r, r)
+            for idx in range(r):
+                if SW_loc[idx, idx] != 0:
+                    SW_pinv[idx, idx] = Rational(1) / SW_loc[idx, idx]
+            assert (SW_loc * SW_pinv * SW_loc - SW_loc).applyfunc(expand) == zeros(r, r)
+            M_loc = (2 * eye(3 * r) + 2 * W_loc - B_loc * SW_pinv * dagger(B_loc)).applyfunc(expand)
+        nullity = len((M_loc + eye(3 * r)).nullspace())
+        assert nullity == dim_F - dim_F0, f"{label}: nullity={nullity} != dim_F({dim_F}) - dim_F0({dim_F0})"
+        return dim_F, dim_F0, nullity
 
-    print("[PASS] Theorem 2: Exact non-abelian 8x8 SOS matrix factorization & cocycle multiplicity formula")
+    # Case 1: Trivial U(2) (dim F=2, dim F0=2 -> 0)
+    assert check_floor_mult({(0, 1): I2, (0, 2): I2, (1, 2): I2}, 2, "trivial") == (2, 2, 0)
+    # Case 2: Stress case H01=H02=1, H12=-1 (r=1: dim F=0, dim F0=0 -> 0)
+    assert check_floor_mult({(0, 1): Matrix([[1]]), (0, 2): Matrix([[1]]), (1, 2): Matrix([[-1]])}, 1, "stress_r1") == (0, 0, 0)
+    # Case 3: Stress case H01=H02=diag(1,-1), H12=diag(-1,1) (r=2: dim F=1, dim F0=0 -> 1)
+    assert check_floor_mult(
+        {(0, 1): Matrix.diag(1, -1), (0, 2): Matrix.diag(1, -1), (1, 2): Matrix.diag(-1, 1)}, 2, "stress_r2"
+    ) == (1, 0, 1)
+    # Case 4: Full Clifford Q_3 (r=2: dim F=2, dim F0=0 -> 2)
+    assert check_floor_mult({(0, 1): I * sx, (0, 2): I * sy, (1, 2): I * sz}, 2, "clifford_q3") == (2, 0, 2)
+    # Case 5: Non-cocycle Pythagorean SU(2) (r=2: dim F=0, dim F0=0 -> 0)
+    assert check_floor_mult({(0, 1): H01, (0, 2): H02, (1, 2): H12}, 2, "non_cocycle") == (0, 0, 0)
+
+    print("[PASS] Theorem 2: Exact non-abelian 8x8 SOS matrix factorization & 5-case dim F - dim F_0 audit")
 
 
 def verify_theorem3_z2_uniqueness_and_u1_coboundary():
@@ -366,8 +412,10 @@ def verify_theorem4_clifford_separation_and_global_cube():
     cp_typeA = expand((x + 1) ** 2 * (x - 2) ** 4)
     cp_typeB = expand((x + Rational(2, 3)) ** 2 * (x - 2) ** 4)
     cp_typeC = expand((x ** 2 - Rational(2, 3) * x - Rational(2, 3)) ** 2 * (x - 2) ** 2)
-    counts = {"A": 0, "B": 0, "C": 0}
+    # Track exact vertex tuples (v1, v2, v3) where bit i = v_{i+1}!
+    orbits = {"A": set(), "B": set(), "C": set()}
     for v in range(8):
+        v_tuple = f"{(v >> 0) & 1}{(v >> 1) & 1}{(v >> 2) & 1}"
         Hd = {}
         for i in range(3):
             for j in range(i + 1, 3):
@@ -375,21 +423,22 @@ def verify_theorem4_clifford_separation_and_global_cube():
                 v2 = v1 ^ (1 << j)
                 v3 = v ^ (1 << j)
                 H = (sig[(v, v1)] * sig[(v1, v2)] * sig[(v2, v3)] * sig[(v3, v)]).applyfunc(expand)
-                # Confirm every incident face is pure half-flux (H^2 = -I_2, Tr(H) = 0)
                 assert (H * H).applyfunc(expand) == -I2
                 assert H.trace() == 0
                 Hd[(i, j)] = H
         Mv, _, _, _ = build_M_nonab(3, Hd, 2)
         cp_v = expand(Mv.charpoly(x).as_expr())
         if cp_v == cp_typeA:
-            counts["A"] += 1
+            orbits["A"].add(v_tuple)
         elif cp_v == cp_typeB:
-            counts["B"] += 1
+            orbits["B"].add(v_tuple)
         elif cp_v == cp_typeC:
-            counts["C"] += 1
+            orbits["C"].add(v_tuple)
         else:
-            raise AssertionError(f"Unexpected vertex {v} charpoly: {cp_v}")
-    assert counts == {"A": 2, "B": 4, "C": 2}, f"Unexpected global SU(2) cube orbit counts: {counts}"
+            raise AssertionError(f"Unexpected vertex {v_tuple} charpoly: {cp_v}")
+    assert orbits["A"] == {"000", "111"}, f"Orbit A mismatch: {orbits['A']}"
+    assert orbits["B"] == {"010", "110", "001", "011"}, f"Orbit B mismatch: {orbits['B']}"
+    assert orbits["C"] == {"100", "101"}, f"Orbit C mismatch: {orbits['C']}"
 
     # (4c) Abelian U(1) half-flux on Q_3: exact cyclic (1 - sqrt(3)) and transitive ((1 - sqrt(7))/3) charpolys
     M_cyc, _, _, _ = build_M_nonab(3, {(0, 1): Matrix([[I]]), (0, 2): Matrix([[-I]]), (1, 2): Matrix([[I]])}, 1)
