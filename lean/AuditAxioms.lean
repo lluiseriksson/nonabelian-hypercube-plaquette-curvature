@@ -1,3 +1,10 @@
+-- Executable Lean 4.36.0 axiom audit for all 16 theorems in NonAbelianHypercubeRicci.lean.
+-- Note: in Lean 4, `--` begins a comment, whereas `#print axioms <decl>` is an
+-- executable Lean 4 kernel command that prints the exact axiom dependencies of `<decl>`.
+-- Reproduce from the repository root (or AIRR paper directory) via:
+--   lean -DwarningAsError=true -o lean/NonAbelianHypercubeRicci.olean lean/NonAbelianHypercubeRicci.lean
+--   LEAN_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean
+
 import NonAbelianHypercubeRicci
 
 #print axioms NonAbelianHypercubeRicci.mat2_unitary_w_identities

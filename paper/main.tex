@@ -79,7 +79,7 @@ establishing the universal non-abelian lower bound $\kLMP(Q_d,\sigma)(x)\ge 2-d$
 
 Third, as a direct consequence, over all $2^{\binom{d}{2}}-1$ nonempty simple $\bbZ_2$ frustration graphs $H_F$ on $[d]$, $\kLMP(Q_d,\sigma_{H_F})\ge 2-d$ with equality if and only if $H_F$ is complete bipartite $K_{a,b}$ ($a+b=d$); for general $U(1)$ fields, equality holds if and only if $\phi_{ij}\equiv\alpha_i-\alpha_j\pmod{2\pi}$ is a nonzero exact 1-coboundary.
 
-Fourth, for every $d\ge 3$ and any Hermitian Clifford representation $\{e_1,\dots,e_d\}\subset U(r)$, the pure half-flux field $H_{ij}:=e_i e_j$ ($H_{ij}^2=-I_r$, $\Tr(H_{ij})=0$) collapses to $M(Q_d,\mathbf{H}_{\mathrm{Clif}})=2I_{dr}-d\,V_2V_2^*$, saturating the universal floor $2-d$ with exact spectrum $\{2-d\text{ (mult.\ }r\text{)},\, 2\text{ (mult.\ }(d-1)r\text{)}\}$. By contrast, every abelian $U(1)$ pure half-flux field ($\phi_{ij}\in\{\pm\pi/2\}$) satisfies $\kLMP(Q_d,\Phi_{\pm\pi/2})(x)\ge \frac{5-3d}{4}$ (exact $1-\sqrt{3}$ at $d=3$), proving an unconditional linear-in-$d$ non-abelian curvature advantage $\ge 2-\sqrt{3}$ ($d=3$) and $\ge \frac{d-3}{4}$ ($d\ge 4$), illustrated globally on $Q_3$ by an explicit all-half-flux $SU(2)$ cube with global curvature $-1$.
+Fourth, for every $d\ge 3$ and any Hermitian Clifford representation $\{\gamma_1,\dots,\gamma_d\}\subset U(r)$, the pure half-flux field $H_{ij}:=\gamma_i \gamma_j$ ($H_{ij}^2=-I_r$, $\Tr(H_{ij})=0$) collapses to $M(Q_d,\mathbf{H}_{\mathrm{Clif}})=2I_{dr}-d\,V_2V_2^*$, saturating the universal floor $2-d$ with exact spectrum $\{2-d\text{ (mult.\ }r\text{)},\, 2\text{ (mult.\ }(d-1)r\text{)}\}$. By contrast, every abelian $U(1)$ pure half-flux field ($\phi_{ij}\in\{\pm\pi/2\}$) satisfies $\kLMP(Q_d,\Phi_{\pm\pi/2})(x)\ge \frac{5-3d}{4}$ (exact $1-\sqrt{3}$ at $d=3$), proving an unconditional linear-in-$d$ non-abelian curvature advantage $\ge 2-\sqrt{3}$ ($d=3$) and $\ge \frac{d-3}{4}$ ($d\ge 4$), illustrated globally on $Q_3$ by an explicit all-half-flux $SU(2)$ cube with global curvature $-1$.
 
 Core non-abelian $2\times 2$ matrix identities, the all-dimension graph-theoretic uniqueness of complete bipartite $\bbZ_2$ minimizers, and algebraic separation proofs are mechanically checked in standalone Lean~4.36.0 and an AST-audited zero-float SymPy suite.
 \end{abstract}
@@ -112,7 +112,7 @@ Using the unitary operator identity $W_{ij}^* H_{ij}=-W_{ij}$, we prove an exact
 Specializing Theorem~\ref{thm:sos_rigidity} to $r=1$ proves in a few lines that complete bipartite graphs $K_{a,b}$ ($a,b\ge 1$, $a+b=d$) are the \emph{unique} minimizers of $\kLMP(Q_d,\sigma_{H_F})$ over all $2^{\binom{d}{2}}-1$ nonempty simple graphs on $[d]$ (completely resolving Open Problem~3 of \cite{Eriksson2026c}), while for general $U(1)$ fields equality holds iff $\phi_{ij}\equiv\alpha_i-\alpha_j\pmod{2\pi}$ is a nonzero exact 1-coboundary.
 
 \item \textbf{Exact Clifford half-flux projection collapse and macroscopic linear-in-$d$ non-abelian curvature separation (Theorem~\ref{thm:clifford_separation}).}
-Although non-abelian connections cannot beat the universal floor $2-d$ overall, they dramatically outperform abelian connections under fixed plaquette flux magnitude! At pure half-flux ($\theta=\pm\pi/2$, i.e., $H_{ij}^2=-I_r$ and $\Tr(H_{ij})=0$ on every 2-face), Hermitian Clifford generators $\{e_1,\dots,e_d\}\subset U(r)$ ($e_i^*=e_i$, $e_ie_j+e_je_i=2\delta_{ij}I_r$) define the plaquette field $H_{ij}:=e_ie_j$ whose triple products close identically ($H_{1i}H_{ij}H_{j1}=+I_r$). Its $dr\times dr$ curvature matrix collapses to the exact rank-$r$ projection formula $M(Q_d,\mathbf{H}_{\mathrm{Clif}})=2I_{dr}-d\,V_2V_2^*$, saturating the universal floor $2-d$ with multiplicity $r$ for every $d\ge 3$. Conversely, every abelian $U(1)$ pure half-flux field ($\phi_{ij}\in\{\pm\pi/2\}$, encoded by a tournament $S=-S^T$) satisfies $\kLMP(Q_d,\Phi_{\pm\pi/2})(x)\ge\frac{5-3d}{4}$ (via a calculus-free $\mathfrak{so}(d)$ Pythagorean square identity) and $\ge 1-\sqrt{3}$ at $d=3$, yielding an unconditional macroscopic separation $\ge 2-\sqrt{3}$ at $d=3$ and $\ge\frac{d-3}{4}$ for all $d\ge 4$. On $Q_3$, we exhibit an explicit 12-edge global $SU(2)$ connection with pure half-flux on all six faces whose global curvature is $-1 < 1-\sqrt{3}$.
+Although non-abelian connections cannot beat the universal floor $2-d$ overall, they dramatically outperform abelian connections under fixed plaquette flux magnitude! At pure half-flux ($\theta=\pm\pi/2$, i.e., $H_{ij}^2=-I_r$ and $\Tr(H_{ij})=0$ on every 2-face), Hermitian Clifford generators $\{\gamma_1,\dots,\gamma_d\}\subset U(r)$ ($\gamma_i^*=\gamma_i$, $\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}I_r$) define the plaquette field $H_{ij}:=\gamma_i\gamma_j$ whose triple products close identically ($H_{1i}H_{ij}H_{j1}=+I_r$). Its $dr\times dr$ curvature matrix collapses to the exact rank-$r$ projection formula $M(Q_d,\mathbf{H}_{\mathrm{Clif}})=2I_{dr}-d\,V_2V_2^*$, saturating the universal floor $2-d$ with multiplicity $r$ for every $d\ge 3$. Conversely, every abelian $U(1)$ pure half-flux field ($\phi_{ij}\in\{\pm\pi/2\}$, encoded by a tournament $S=-S^T$) satisfies $\kLMP(Q_d,\Phi_{\pm\pi/2})(x)\ge\frac{5-3d}{4}$ (via a calculus-free $\mathfrak{so}(d)$ Pythagorean square identity) and $\ge 1-\sqrt{3}$ at $d=3$, yielding an unconditional macroscopic separation $\ge 2-\sqrt{3}$ at $d=3$ and $\ge\frac{d-3}{4}$ for all $d\ge 4$. On $Q_3$, we exhibit an explicit 12-edge global $SU(2)$ connection with pure half-flux on all six faces whose global curvature is $-1 < 1-\sqrt{3}$.
 \end{enumerate}
 
 \section{Preliminaries}
@@ -229,7 +229,7 @@ W_{ij}(\varepsilon) = -\frac{i\varepsilon}{2}F_{ij} + O(\varepsilon^2), \qquad
 \mathbf{B}(\varepsilon) = -\frac{i\varepsilon}{2}\mathbf{D}_F + O(\varepsilon^2), \qquad
 S_{\mathrm{W}}(\varepsilon) = \frac{\varepsilon^2}{4}C_F + O(\varepsilon^4).
 \]
-Notice that if $C_F c = 0$, then $\sum_{i<j}\|F_{ij}c\|_2^2 = 0$, so $F_{ij}c=0$ for all $i\neq j$, which implies $H_{ij}(\varepsilon)c=c$ for all $\varepsilon$, so $c\in\ker S_{\mathrm{W}}(\varepsilon)\cap\ker\mathbf{B}(\varepsilon)$ for every $\varepsilon > 0$. Restricting to $(\ker C_F)^\perp$ where $C_F$ is strictly positive definite, $\varepsilon^2$ cancels identically in $\mathbf{B}(\varepsilon)S_{\mathrm{W}}(\varepsilon)^+\mathbf{B}(\varepsilon)^* \to \mathbf{D}_F C_F^+ \mathbf{D}_F^*$, while $2W(\varepsilon)=O(\varepsilon)\to 0$. Continuity of Hermitian eigenvalues yields \eqref{eq:ym_infinitesimal}, and the bounds $[2-d,2]$ follow immediately from Theorem~\ref{thm:sos_rigidity} below and $\mathbf{D}_F C_F^+\mathbf{D}_F^*\succeq 0$.
+Notice that if $C_F c = 0$, then $\sum_{i<j}\|F_{ij}c\|_2^2 = 0$, so $F_{ij}c=0$ for all $i\neq j$, which implies $H_{ij}(\varepsilon)c=c$ for all $\varepsilon$, so $c\in\ker S_{\mathrm{W}}(\varepsilon)\cap\ker\mathbf{B}(\varepsilon)$ for every $\varepsilon > 0$. Because $S_{\mathrm{W}}(\varepsilon)$ is Hermitian and vanishes on $\ker C_F$, it leaves $(\ker C_F)^\perp$ invariant; moreover, $\varepsilon^{-2}S_{\mathrm{W}}(\varepsilon)|_{(\ker C_F)^\perp} \to \frac{1}{4}C_F|_{(\ker C_F)^\perp} \succ 0$ as $\varepsilon\to 0^+$, so for all sufficiently small $\varepsilon > 0$ the restriction $S_{\mathrm{W}}(\varepsilon)|_{(\ker C_F)^\perp}$ is strictly positive definite, $\ker S_{\mathrm{W}}(\varepsilon) = \ker C_F$, and $\varepsilon^2 S_{\mathrm{W}}(\varepsilon)^+ \to 4 C_F^+$. Hence $\varepsilon^2$ cancels identically in $\mathbf{B}(\varepsilon)S_{\mathrm{W}}(\varepsilon)^+\mathbf{B}(\varepsilon)^* \to \mathbf{D}_F C_F^+ \mathbf{D}_F^*$, while $2W(\varepsilon)=O(\varepsilon)\to 0$. Continuity of Hermitian eigenvalues yields \eqref{eq:ym_infinitesimal}, and the bounds $[2-d,2]$ follow immediately from Theorem~\ref{thm:sos_rigidity} below and $\mathbf{D}_F C_F^+\mathbf{D}_F^*\succeq 0$.
 
 \medskip
 \noindent\textbf{(c)} Write $c_0:=\cos\varepsilon$, $s_0:=\sin\varepsilon$ ($c_0^2+s_0^2=1$), so $H_{12}=c_0 I_2+is_0\sigma_x$, $H_{13}=c_0 I_2+is_0\sigma_y$, $H_{23}=c_0 I_2+is_0\sigma_z$. For each pair, $W_{ij}^*W_{ij}=\frac{1-c_0}{2}I_2$, so $S_{\mathrm{W}}=\frac{3(1-c_0)}{2}I_2$ is scalar. Writing $F := \begin{psmallmatrix}0&\sigma_x&\sigma_y\\ -\sigma_x&0&\sigma_z\\ -\sigma_y&-\sigma_z&0\end{psmallmatrix}$ and $\mathbf{D}_F = (D_1,D_2,D_3)^T := (\sigma_x+\sigma_y,\, \sigma_z-\sigma_x,\, -\sigma_y-\sigma_z)^T$, we have $2W(\varepsilon)=(1-c_0)(J_3-I_3)\otimes I_2 - is_0 F$ and $\mathbf{B}(\varepsilon)=(1-c_0)(\mathbf{1}_3\otimes I_2)-\frac{is_0}{2}\mathbf{D}_F$. Because $D_1+D_2+D_3=0$ and $\mathbf{D}_F^*\mathbf{D}_F = 6I_2$, the two $6\times 2$ isometries $U_0:=\frac{1}{\sqrt{3}}(\mathbf{1}_3\otimes I_2)$ and $U_1:=\frac{1}{\sqrt{6}}\mathbf{D}_F$ are mutually orthogonal and satisfy:
@@ -242,7 +242,7 @@ M\mathbf{D}_F = -\sin\varepsilon\,\mathbf{D}_F
 (exact eigenvalue $-\sin\varepsilon$, multiplicity $2$).
 \item On the remaining $2$-dimensional orthogonal complement $U_2 := (\Ran U_0\oplus\Ran U_1)^\perp$: direct block multiplication via $\sigma_x^2=\sigma_y^2=\sigma_z^2=I_2$ and $\sigma_x\sigma_y=i\sigma_z$ (cyclically) verifies the exact minimal polynomial $(-iF)^2 + (-iF) - 2I_6 = 0$, so every eigenvalue of $-iF$ lies in $\{+1, -2\}$. Since $-iF$ is Hermitian and leaves $\Ran U_0\oplus\Ran U_1$ invariant (with trace $0 + (-2) = -2$ there), it preserves $\Ran U_2$ with trace $\Tr(-iF|_{\Ran U_2}) = \Tr(-iF) - (-2) = +2$, forcing both eigenvalues on $\Ran U_2$ to equal $+1$, i.e., $(-iF)|_{\Ran U_2} = +I_2$. Since $\mathbf{B}^* U_2 = 0$ and $(J_3-I_3)U_2 = -U_2$, we obtain $M U_2 = (1+\cos\varepsilon+\sin\varepsilon)U_2$ (exact eigenvalue $1+\cos\varepsilon+\sin\varepsilon$, multiplicity $2$).
 \end{itemize}
-(This full factorization is also independently verified over $\bbQ[i,c_0,s_0]/(c_0^2+s_0^2-1)$ in \texttt{verify\_nonabelian\_}\allowbreak\texttt{hypercube.py}.) Since $-\sin\varepsilon \le 0 < \min(2, 1+\cos\varepsilon+\sin\varepsilon)$ on $(0,\pi)$, $\kLMP(Q_3,\mathbf{H}(\varepsilon))(x)=-\sin\varepsilon$ for all $\varepsilon\in(0,\pi]$.
+(This full factorization is also independently verified over $\bbQ[i,c_0,s_0]/(c_0^2+s_0^2-1)$ in \texttt{verify\_nonabelian\_}\allowbreak\texttt{hypercube.py}.) Since $-\sin\varepsilon < 0 < \min(2, 1+\cos\varepsilon+\sin\varepsilon)$ on $(0,\pi)$, and at $\varepsilon=\pi$ the $1+\cos\varepsilon+\sin\varepsilon$ branch hits $0$ and merges with $-\sin\pi=0$ into a $4$-fold zero eigenvalue, we have $\kLMP(Q_3,\mathbf{H}(\varepsilon))(x)=-\sin\varepsilon$ for all $\varepsilon\in(0,\pi]$.
 \end{proof}
 
 \section{Universal Non-Abelian Sum-of-Squares Floor and Cocycle Rigidity}
@@ -272,9 +272,10 @@ holds for every $d\ge 2$, every $r\ge 1$, and every $U(r)$ connection $\sigma$ o
 \item \emph{(Exact triple-plaquette cocycle rigidity and multiplicity formula.)} Define the triple-plaquette invariant subspace and trivial-holonomy subspace of $\bbC^r$ by
 \begin{equation}
 \label{eq:cocycle_spaces}
-\calF := \bigl\{v_1\in\bbC^r : H_{1i}H_{ij}H_{j1}\,v_1 = v_1 \;\;\forall\, 1\le i,j\le d\bigr\},
-\qquad
-\calF_0 := \bigl\{v_1\in\bbC^r : H_{ij}\,v_1 = v_1 \;\;\forall\, 1\le i,j\le d\bigr\} = \ker S_{\mathrm{W}}(\mathbf{H}_x),
+\begin{aligned}
+\calF &:= \bigl\{v_1\in\bbC^r : H_{1i}H_{ij}H_{j1}\,v_1 = v_1 \;\;\forall\, 1\le i,j\le d\bigr\},\\
+\calF_0 &:= \bigl\{v_1\in\bbC^r : H_{ij}\,v_1 = v_1 \;\;\forall\, 1\le i,j\le d\bigr\} = \ker S_{\mathrm{W}}(\mathbf{H}_x),
+\end{aligned}
 \end{equation}
 with the convention $H_{ii}:=I_r$ (so $\calF_0\subseteq\calF$ holds unconditionally). Then the eigenspace of $M(Q_d,\mathbf{H}_x)$ at the universal floor $2-d$ has exact dimension
 \begin{equation}
@@ -365,12 +366,12 @@ Theorem~\ref{thm:sos_rigidity} shows that non-abelian $U(r)$ connections cannot 
 \label{thm:clifford_separation}
 Let $d\ge 3$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
-\item \emph{(Exact Clifford half-flux projection collapse.)} Let $\{e_1,\dots,e_d\}\subset U(r)$ ($r=2^{\lfloor d/2\rfloor}$) be any Hermitian Clifford generators satisfying $e_i^*=e_i$ and $e_ie_j+e_je_i=2\delta_{ij}I_r$. Define the pure half-flux plaquette field $H_{ij}:=e_ie_j$ ($i\neq j$; every plaquette satisfies $H_{ij}^2=-I_r$ and $\Tr(H_{ij})=0$). Letting $\Sigma:=\sum_{k=1}^d e_k$ and defining the $dr\times r$ isometry $V_2$ with $i$-th block $(V_2)_i := \frac{1}{\sqrt{d(d-1)}}(e_i\Sigma - I_r)$, the curvature matrix collapses identically to
+\item \emph{(Exact Clifford half-flux projection collapse.)} Let $\{\gamma_1,\dots,\gamma_d\}\subset U(r)$ be any Hermitian Clifford representation (e.g., of minimal dimension $r=2^{\lfloor d/2\rfloor}$) satisfying $\gamma_i^*=\gamma_i$ and $\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}I_r$. Define the pure half-flux plaquette field $H_{ij}:=\gamma_i\gamma_j$ ($i\neq j$; every plaquette satisfies $H_{ij}^2=-I_r$ and $\Tr(H_{ij})=0$). Letting $\Sigma:=\sum_{k=1}^d \gamma_k$ and defining the $dr\times r$ isometry $V_2$ with $i$-th block $(V_2)_i := \frac{1}{\sqrt{d(d-1)}}(\gamma_i\Sigma - I_r)$, the curvature matrix collapses identically to
 \begin{equation}
 \label{eq:clifford_proj}
 M(Q_d,\mathbf{H}_{\mathrm{Clif}}) = 2I_{dr} - d\,V_2V_2^*,
 \end{equation}
-with exact spectrum $\{2-d\text{ (mult.\ }r\text{)},\; 2\text{ (mult.\ }(d-1)r\text{)}\}$. Setting $\sigma_{\mathrm{Clif}}(e_i,e_i\oplus e_j):=e_ie_j$ ($i<j$) and $I_r$ on all other edges defines a global $U(r)$ connection on $Q_d$ with global curvature $\kLMP(Q_d,\sigma_{\mathrm{Clif}})=2-d$.
+with exact spectrum $\{2-d\text{ (mult.\ }r\text{)},\; 2\text{ (mult.\ }(d-1)r\text{)}\}$. Setting $\sigma_{\mathrm{Clif}}(e_i,e_i\oplus e_j):=\gamma_i\gamma_j$ ($i<j$) and $I_r$ on all other edges defines a global $U(r)$ connection on $Q_d$ (with pure half-flux on all $\binom{d}{2}$ faces incident to vertex $0$) achieving global curvature $\kLMP(Q_d,\sigma_{\mathrm{Clif}})=2-d$.
 \item \emph{(Universal abelian $U(1)$ half-flux tournament lower bound and macroscopic linear-in-$d$ gap.)} Let $\sigma:E_d\to U(1)$ be \emph{any} abelian $U(1)$ gauge field whose incident plaquettes at $x$ are pure half-flux ($\phi_{ij}\in\{\pm\pi/2\}$ for all $i\neq j$, encoded by a skew-symmetric tournament matrix $S_{ij}=\sin\phi_{ij}\in\{\pm 1\}$). Then $\mathbf{1}$ is an exact eigenvector of $M(Q_d,\Phi_x)$ with eigenvalue $+2$, and
 \begin{equation}
 \label{eq:abelian_half_bound}
@@ -411,17 +412,17 @@ In particular, this global all-half-flux $SU(2)$ cube has global curvature $\kLM
 \end{theorem}
 
 \begin{proof}
-\textbf{(a)} Because $e_i^*=e_i$, $e_i^2=I_r$, and $e_ie_j=-e_je_i$ ($i\neq j$), $H_{ij}:=e_ie_j$ satisfies $H_{ji}=e_je_i=H_{ij}^*$, $H_{ij}^2=-I_r$, and $\Tr(H_{ij})=0$. For every $i<j$, $W_{ij}^*W_{ij}=\frac{1}{4}(2I_r-e_ie_j-e_je_i)=\frac{1}{2}I_r$, so $S_{\mathrm{W}}=\frac{d(d-1)}{4}I_r$. Define the $dr\times r$ isometries $U:=\frac{1}{\sqrt{d}}(\mathbf{1}_d\otimes I_r)$ and $E:=\frac{1}{\sqrt{d}}(e_1,\dots,e_d)^T$ (so $U^*U=E^*E=I_r$, and $P_U:=UU^*$, $P_E:=EE^*$ are orthogonal rank-$r$ projections with $(P_U)_{ij}=\frac{1}{d}I_r$ and $(P_E)_{ij}=\frac{1}{d}e_ie_j$). Checking both $i\neq j$ and $i=j$ gives the exact identity
+\textbf{(a)} Because $\gamma_i^*=\gamma_i$, $\gamma_i^2=I_r$, and $\gamma_i\gamma_j=-\gamma_j\gamma_i$ ($i\neq j$), $H_{ij}:=\gamma_i\gamma_j$ satisfies $H_{ji}=\gamma_j\gamma_i=H_{ij}^*$, $H_{ij}^2=-I_r$, and $\Tr(H_{ij})=0$. For every $i<j$, $W_{ij}^*W_{ij}=\frac{1}{4}(2I_r-\gamma_i\gamma_j-\gamma_j\gamma_i)=\frac{1}{2}I_r$, so $S_{\mathrm{W}}=\frac{d(d-1)}{4}I_r$. Define the $dr\times r$ isometries $U:=\frac{1}{\sqrt{d}}(\mathbf{1}_d\otimes I_r)$ and $E:=\frac{1}{\sqrt{d}}(\gamma_1,\dots,\gamma_d)^T$ (so $U^*U=E^*E=I_r$, and $P_U:=UU^*$, $P_E:=EE^*$ are orthogonal rank-$r$ projections with $(P_U)_{ij}=\frac{1}{d}I_r$ and $(P_E)_{ij}=\frac{1}{d}\gamma_i\gamma_j$). Checking both $i\neq j$ and $i=j$ gives the exact identity
 \[
 2W(\mathbf{H}_{\mathrm{Clif}}) = d\,P_U - d\,P_E.
 \]
-Let $Q := \frac{1}{\sqrt{d}}\Sigma = \frac{1}{\sqrt{d}}\sum_{k=1}^d e_k$. Then $Q^*=Q$ and $Q^2 = \frac{1}{d}(\sum_k e_k^2 + \sum_{j<k}(e_je_k+e_ke_j)) = I_r$, and $E^*U = \frac{1}{\sqrt{d}}Q$. Hence $\mathbf{B} = W(\sqrt{d}\,U) = \frac{d}{2}(\sqrt{d}\,U - EQ)$. Set $V_1:=U$ and $V_2:=\frac{\sqrt{d}\,EQ - U}{\sqrt{d-1}}$ (whose $i$-th block is $\frac{1}{\sqrt{d(d-1)}}(e_i\Sigma-I_r)$). Since $U^*EQ = \frac{1}{\sqrt{d}}Q^2 = \frac{1}{\sqrt{d}}I_r$, we have $V_1^*V_1=V_2^*V_2=I_r$ and $V_1^*V_2=0$. On $\calV:=\Ran(V_1)\oplus\Ran(V_2)$ (dimension $2r$), $EQ = \frac{1}{\sqrt{d}}V_1 + \sqrt{\frac{d-1}{d}}V_2$, so $2I_{dr}+dP_U-dP_E$ and $\mathbf{B}S_{\mathrm{W}}^{-1}\mathbf{B}^* = \frac{d}{d-1}(\sqrt{d}\,U-EQ)(\sqrt{d}\,U-EQ)^*$ restrict in the $(V_1,V_2)$ basis to
+Let $Q := \frac{1}{\sqrt{d}}\Sigma = \frac{1}{\sqrt{d}}\sum_{k=1}^d \gamma_k$. Then $Q^*=Q$ and $Q^2 = \frac{1}{d}(\sum_k \gamma_k^2 + \sum_{j<k}(\gamma_j\gamma_k+\gamma_k\gamma_j)) = I_r$, and $E^*U = \frac{1}{\sqrt{d}}Q$. Hence $\mathbf{B} = W(\sqrt{d}\,U) = \frac{d}{2}(\sqrt{d}\,U - EQ)$. Set $V_1:=U$ and $V_2:=\frac{\sqrt{d}\,EQ - U}{\sqrt{d-1}}$ (whose $i$-th block is $\frac{1}{\sqrt{d(d-1)}}(\gamma_i\Sigma-I_r)$). Since $U^*EQ = \frac{1}{\sqrt{d}}Q^2 = \frac{1}{\sqrt{d}}I_r$, we have $V_1^*V_1=V_2^*V_2=I_r$ and $V_1^*V_2=0$. On $\calV:=\Ran(V_1)\oplus\Ran(V_2)$ (dimension $2r$), $EQ = \frac{1}{\sqrt{d}}V_1 + \sqrt{\frac{d-1}{d}}V_2$, so $2I_{dr}+dP_U-dP_E$ and $\mathbf{B}S_{\mathrm{W}}^{-1}\mathbf{B}^* = \frac{d}{d-1}(\sqrt{d}\,U-EQ)(\sqrt{d}\,U-EQ)^*$ restrict in the $(V_1,V_2)$ basis to
 \[
 \begin{pmatrix} d+1 & -\sqrt{d-1} \\ -\sqrt{d-1} & 3-d \end{pmatrix}\otimes I_r
 \qquad\text{and}\qquad
 \begin{pmatrix} d-1 & -\sqrt{d-1} \\ -\sqrt{d-1} & 1 \end{pmatrix}\otimes I_r,
 \]
-respectively. Subtracting cancels the off-diagonal blocks identically and yields $\diag(2, 2-d)\otimes I_r$ on $\calV$, while $M|_{\calV^\perp} = 2I_{(d-2)r}$. Thus $M(Q_d,\mathbf{H}_{\mathrm{Clif}}) = 2I_{dr} - d\,V_2V_2^*$, proving \eqref{eq:clifford_proj}. Setting $\sigma_{\mathrm{Clif}}(e_i,e_i\oplus e_j)=e_ie_j$ ($i<j$) and $I_r$ elsewhere gives vertex-$0$ curvature $2-d$; combined with Theorem~\ref{thm:sos_rigidity}(a) this forces global curvature $\kLMP(Q_d,\sigma_{\mathrm{Clif}})=2-d$.
+respectively. Subtracting cancels the off-diagonal blocks identically and yields $\diag(2, 2-d)\otimes I_r$ on $\calV$, while $M|_{\calV^\perp} = 2I_{(d-2)r}$. Thus $M(Q_d,\mathbf{H}_{\mathrm{Clif}}) = 2I_{dr} - d\,V_2V_2^*$, proving \eqref{eq:clifford_proj}. Setting $\sigma_{\mathrm{Clif}}(e_i,e_i\oplus e_j)=\gamma_i\gamma_j$ ($i<j$) and $I_r$ elsewhere gives vertex-$0$ curvature $2-d$; combined with Theorem~\ref{thm:sos_rigidity}(a) this forces global curvature $\kLMP(Q_d,\sigma_{\mathrm{Clif}})=2-d$.
 
 \medskip
 \noindent\textbf{(b)} For any abelian $U(1)$ pure half-flux field at $x$, $H_{ij}=i S_{ij}$ with $S=-S^T$ and $S_{ij}\in\{\pm 1\}$ ($i\neq j$). Then $2W = (J_d-I_d)-iS$, $S_{\mathrm{W}}=\frac{d(d-1)}{4}$, and $\mathbf{b}=\frac{1}{2}((d-1)\mathbf{1}-iS\mathbf{1})$. Setting $S_1 := \frac{1}{d}\bigl((S\mathbf{1})\mathbf{1}^T - \mathbf{1}(S\mathbf{1})^T\bigr)$ and $\widetilde{S} := S - S_1$, expanding $M_{\mathrm{ab}}(S)=2I_d+2W-S_{\mathrm{W}}^{-1}\mathbf{b}\mathbf{b}^*$ yields
@@ -433,7 +434,7 @@ Because $S$ is real skew-symmetric, $\mathbf{1}^T(S\mathbf{1})=0$, so $S_1\mathb
 \[
 \|\widetilde{S}\|_F^2 = \|S\|_F^2 - \|S_1\|_F^2 = d(d-1) - \frac{2}{d}\|S\mathbf{1}\|_2^2.
 \]
-Since $i\widetilde{S}$ is Hermitian with spectrum symmetric around $0$, $2\lambda_{\max}(i\widetilde{S})^2 \le \|\widetilde{S}\|_F^2$. Setting $t := \frac{\|S\mathbf{1}\|_2^2}{d(d-1)} \ge 0$, every tournament score vector $S\mathbf{1}$ is majorized by the transitive tournament vector $(d-1, d-3, \dots, -(d-1))$ (whose squared norm is $\frac{d(d^2-1)}{3}$), so $t \le \frac{d+1}{3}$. For every unit vector $v\in\mathbf{1}^\perp$,
+Since $i\widetilde{S}$ is Hermitian with spectrum symmetric around $0$, $2\lambda_{\max}(i\widetilde{S})^2 \le \|\widetilde{S}\|_F^2$. Setting $t := \frac{\|S\mathbf{1}\|_2^2}{d(d-1)} \ge 0$ and writing the tournament out-degrees $s_i := \frac{d-1+(S\mathbf{1})_i}{2}\in\{0,\dots,d-1\}$, observe that whenever $s_u \ge s_v$ and the arc is oriented $v\to u$ ($S_{vu}=1$), reversing that single arc increases $s_u^2+s_v^2$ by $(s_u+1)^2+(s_v-1)^2-(s_u^2+s_v^2)=2(s_u-s_v)+2 > 0$. Hence any maximizer of $\sum_{i=1}^d s_i^2$ must be acyclic (transitive) with score multiset $\{0,1,\dots,d-1\}$, giving $\|S\mathbf{1}\|_2^2 = 4\sum_{i=1}^d(s_i-\frac{d-1}{2})^2 \le \sum_{k=0}^{d-1}(2k-(d-1))^2 = \frac{d(d^2-1)}{3}$ and thus $t \le \frac{d+1}{3}$. For every unit vector $v\in\mathbf{1}^\perp$,
 \[
 v^* M_{\mathrm{ab}}(S) v
 \;\ge\; 1 - \lambda_{\max}(i\widetilde{S}) - t
@@ -468,7 +469,7 @@ All results are backed by a transparent four-layer verification pipeline in \tex
 \toprule
 \textbf{Layer} & \textbf{Artifacts} & \textbf{Mechanically verified scope} \\
 \midrule
-Layer~1:\newline Lean~4.36.0 & \texttt{lean/NonAbelian\-HypercubeRicci.lean},\newline \texttt{lean/AuditAxioms.lean} & Standalone zero-Mathlib (\texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{Lean.ofReduceBool}, 0~\texttt{Lean.trustCompiler}, standard core axioms only). Proves 16 theorems over $\bbZ[i]$ and $\bbZ$: $2\times 2$ Gaussian-integer unitary identities and norm preservation, non-abelian $Q_3$ pair and full sum-of-squares floor $\ge -1$ for Gaussian-integer $2\times 2$ unitary triples, cocycle rigidity equivalence, \emph{all-dimension} \texttt{Fin d} graph-theoretic uniqueness of complete bipartite $\bbZ_2$ minimizers, Pauli/Clifford half-flux algebra and 2D floor eigenspace, global 6-face $SU(2)$ cube, integer convex square identity \eqref{eq:convex_sq}, integer gap checks, and $SU(2)$ Yang--Mills Casimir/commutator identities. \\
+Layer~1:\newline Lean~4.36.0 & \texttt{lean/NonAbelian\-HypercubeRicci.lean},\newline \texttt{lean/AuditAxioms.lean} & Standalone zero-Mathlib (reproduced via \texttt{lean -DwarningAsError=true -o lean/NonAbelian\-HypercubeRicci.olean lean/NonAbelian\-HypercubeRicci.lean} followed by \texttt{LEAN\_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean}, where \texttt{\#print axioms} is Lean~4's executable kernel audit command; 0~\texttt{sorry}, 0~\texttt{Lean.ofReduceBool}, 0~\texttt{Lean.trustCompiler}, standard core axioms only). Proves 16 theorems over $\bbZ[i]$ and $\bbZ$: $2\times 2$ Gaussian-integer unitary identities and norm preservation, non-abelian $Q_3$ pair and full sum-of-squares floor $\ge -1$ for Gaussian-integer $2\times 2$ unitary triples, cocycle rigidity equivalence, \emph{all-dimension} \texttt{Fin d} graph-theoretic uniqueness of complete bipartite $\bbZ_2$ minimizers, Pauli/Clifford half-flux algebra and 2D floor eigenspace, global 6-face $SU(2)$ cube, integer convex square identity \eqref{eq:convex_sq}, integer gap checks, and $SU(2)$ Yang--Mills Casimir/commutator identities. \\
 \addlinespace
 Layer~2:\newline Zero-Float SymPy & \texttt{scripts/verify\_nonabelian\_\-hypercube.py},\newline \texttt{tests/test\_nonabelian\_\-hypercube.py} & AST-audited zero-float (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, exact $\bbQ[i]$ and symbolic rings; 5/5 \texttt{pytest} passing in under 3\,s in both \texttt{scripts/} and AIRR \texttt{python/} layouts). Checks direct 14$\times$14 rational non-commuting $SU(2)$ $B_2(0)$ elimination on $Q_3$, exact all-$\varepsilon$ $6\times 6$ $SU(2)$ spectrum \eqref{eq:su2_iso_spec}, 8$\times$8 SOS factorization, 5-case $\dim\calF-\dim\calF_0$ multiplicity audit (including both counterexample stress cases), exhaustive 63-graph $\bbZ_2$ check on $Q_4$ (7/63 $= K_{1,3}\cup K_{2,2}$), non-$\bbZ_2$ $U(1)$ coboundary, exact Clifford identity \eqref{eq:clifford_proj} for $d=3,4,5$, explicit vertex-tuple orbits of the global $SU(2)$ cube, and abelian $d=3$ tournament spectra. \\
 \addlinespace
@@ -576,8 +577,8 @@ A.~S.~Bandeira, A.~Singer, and D.~A.~Spielman,
 SIAM J.\ Matrix Anal.\ Appl.\ \textbf{34} (2013), no.~4, 1611--1634.
 
 \bibitem{DingLiuZhou2026}
-L.~Ding, S.~Liu, and X.~Zhou,
-\emph{Optimal spectral rigidity of the hypercube via Bakry--\'Emery curvature},
+Y.~Ding, S.~Liu, and C.~Zhou,
+\emph{Regular Lichnerowicz-sharp graphs are hypercube bundles},
 arXiv:2606.08006 (2026).
 
 \bibitem{Eriksson2026c}
@@ -586,9 +587,9 @@ L.~Eriksson,
 AI Research Repository, \texttt{ARR-2026-3XBC589PAR9ZGV7M} (2026), \url{https://airr.science/papers/ARR-2026-3XBC589PAR9ZGV7M/}.
 
 \bibitem{HuLiu2026}
-Z.~Hu and S.~Liu,
+C.~Hu and S.~Liu,
 \emph{Discrete Bakry--\'Emery curvature tensors and matrices of connection graphs},
-Adv.\ Appl.\ Math.\ (2026).
+Adv.\ Appl.\ Math.\ \textbf{178} (2026), 103093.
 
 \bibitem{LiuMunchPeyerimhoff2019}
 S.~Liu, F.~M\"unch, and N.~Peyerimhoff,
